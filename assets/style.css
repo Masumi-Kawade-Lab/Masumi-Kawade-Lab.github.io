@@ -18,7 +18,9 @@ a:hover{text-decoration-thickness:2px}
 h1{font-size:2rem;line-height:1.35;margin:32px 0 8px;color:var(--accent)}
 h2{font-size:1.4rem;line-height:1.45;margin:56px 0 12px;padding-top:12px;border-top:2px solid var(--text)}
 h3{font-size:1.1rem;line-height:1.5;margin:28px 0 6px}
-p{margin:0 0 12px;max-width:44em}
+p{margin:0 0 12px}
+/* 語の途中で折り返さず、文節で折り返す（対応していないブラウザーでは通常の折り返し） */
+p,li,dd,dt,h1,h2,h3,h4,summary{word-break:auto-phrase;text-wrap:pretty}
 .lead{font-size:1.1rem;margin-bottom:20px}
 .note{color:var(--sub);font-size:.93rem}
 ul,ol{margin:0 0 16px;padding-left:1.4em}
@@ -27,13 +29,13 @@ li{margin:4px 0}
 .toc .wrap{display:flex;flex-wrap:wrap;gap:0 4px}
 .toc a{margin-left:-12px;margin-right:12px}
 .toc a{flex:none;padding:12px 12px;color:var(--text);text-decoration:none;white-space:nowrap}
-.toc+.wrap>section:first-child>h2{margin-top:28px;border-top:0}
+.toc+.wrap>section:first-child>h2,.bar>h2{margin-top:28px;border-top:0}
 .toc a:hover{text-decoration:underline}
 .courses{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0}
 .course{border:1px solid var(--line);border-top:4px solid var(--accent);padding:20px;display:flex;flex-direction:column}
 .course h2{border:0;margin:0;padding:0;font-size:1.5rem}
 .course p{margin:4px 0 12px}
-.course .go{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.course .go{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:8px}
 .btn{display:inline-block;padding:9px 18px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;border-radius:4px}
 .btn:hover{background:#4d1207;text-decoration:underline}
 .btn.sub{background:#fff;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
@@ -48,7 +50,11 @@ dl.desk dd p{margin:0}
 .news b.tag{font-size:.85rem;line-height:1.5;align-self:start;margin-top:3px;text-align:center;border:1px solid var(--line);color:var(--sub);font-weight:400}
 .news b.imp{background:#b3160b;border-color:#b3160b;color:#fff;font-weight:700}
 .news p{margin:0}
-.js .tabs{display:flex;gap:0;margin:16px 0 0;border-bottom:2px solid var(--accent)}
+/* 見出しと授業タブの2段にまたがって、右端に検索欄を置く */
+.bar{display:grid;grid-template-columns:auto minmax(0,24em);justify-content:space-between;align-items:end;column-gap:24px}
+.bar .tabs{margin-top:4px}.bar .find{grid-area:1/2/3/3}
+.js .bar{border-bottom:2px solid var(--accent)}
+.js .tabs{display:flex;gap:0}
 .tabs{display:none}
 .tabs button{font:inherit;font-weight:700;padding:10px 22px;border:1px solid var(--line);border-bottom:0;background:var(--soft);color:var(--text);cursor:pointer;margin-right:4px}
 .tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -66,23 +72,29 @@ dl.desk dd p{margin:0}
 .lec tr.now td{background:var(--mark)}
 .lec .off{color:var(--sub)}
 .st{display:inline-block;font-size:.8rem;padding:0 6px;border:1px solid currentColor;color:#a01206;margin-left:6px;font-weight:700}
-.find{margin:20px 0 4px}
-.find label{font-weight:700;display:block}
-.find input{font:inherit;width:100%;max-width:26em;padding:9px 12px;border:1.5px solid #7b8087;border-radius:4px}
+.find{padding-bottom:10px}
+.find label{font-weight:700;font-size:.9rem;display:block;margin-bottom:4px}
+.find input{font:inherit;width:100%;padding:7px 12px;border:1.5px solid #7b8087;border-radius:4px}
 .res{list-style:none;padding:0;margin:0 0 8px;columns:2;column-gap:40px}
 .res li{break-inside:avoid;margin:0;padding:7px 0;border-bottom:1px solid var(--line)}
 .res.books{columns:1}
 .book{border-bottom:1px solid var(--line)}
 .book summary{padding:12px 0;font-weight:700;cursor:pointer}
 .book summary small{font-weight:400;color:var(--sub);font-size:.88rem;margin-left:1em}
+.group h4{font-size:1rem;margin:12px 0 2px}
+.book[open]{padding-bottom:16px}
 .toc.flow{position:static}
-.files{border-collapse:collapse;width:100%;max-width:44em}
+.files{border-collapse:collapse;width:100%}
 .files th{text-align:left;font-size:.85rem;color:var(--sub);font-weight:400;border-bottom:2px solid var(--text);padding:8px}
 .files td{padding:8px;border-bottom:1px solid var(--line)}
 .files td+td{white-space:nowrap;color:var(--sub)}
 .res small{display:block;color:var(--sub);font-size:.88rem;line-height:1.5}
 .k{font-size:.78rem;color:var(--sub);margin-left:.4em;white-space:nowrap}
 [hidden]{display:none!important}
+#hit{margin:12px 0 0;font-weight:700}#hit:empty{display:none}
+.nohit,.searching .next{display:none!important}
+.searching [role=tabpanel][hidden]:not(.nohit){display:block!important}
+::highlight(hit){background:#ffe08a;color:#1a1a1a}
 footer{margin-top:64px;padding:20px 0 32px;border-top:1px solid var(--line);color:var(--sub);font-size:.9rem}
 footer img{vertical-align:middle;margin-right:8px}
 @media(max-width:860px){
@@ -109,4 +121,5 @@ footer img{vertical-align:middle;margin-right:8px}
  .book summary small{display:block;margin:0 0 0 1.2em}
  .lec tr.now{background:var(--mark)}
 }
+@media(max-width:600px){.bar{display:block}.find{margin:0 0 12px;padding:0}.js .bar{display:flex;flex-direction:column;align-items:stretch}.bar .find{order:1}.bar .tabs{order:2}}
 @media print{.site,.toc,.tabs,.find{display:none}[role=tabpanel][hidden]{display:block!important}}

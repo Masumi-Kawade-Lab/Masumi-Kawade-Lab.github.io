@@ -1,5 +1,5 @@
 """研究紹介サイトの生成。 python build.py で _site/ に出力する。本文は pages/、見た目は assets/ を直す。"""
-import html, re, shutil
+import hashlib, html, re, shutil
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -17,6 +17,8 @@ def main():
     shutil.copytree(ROOT / 'assets', OUT / 'assets')
     shutil.copytree(ROOT / 'files', OUT / 'files')
     (OUT / '.nojekyll').touch()
+    # 見た目のファイルに版の番号を付け、直した直後に古い見た目が残らないようにする
+    ver = {n: hashlib.sha256((ROOT / 'assets' / n).read_bytes().replace(b'\r\n', b'\n')).hexdigest()[:8] for n in ('style.css', 'home.css')}
     for key, en in [(k, e) for e in (False, True) for k in NAV]:
         folder = 'en/' if en else ''
         meta, body = (ROOT / 'pages' / folder / f'{key}.html').read_text('utf-8').split('\n', 1)
@@ -38,7 +40,7 @@ def main():
 <html lang="{'en' if en else 'ja'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{robots}
 <title>{esc(full)}</title><meta name="description" content="{esc(desc)}">
 <meta property="og:title" content="{esc(full)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{URL}{folder}{path}"><meta property="og:image" content="{URL}assets/portrait.jpg">{alt}
-<link rel="icon" href="{top}assets/icon.png"><link rel="stylesheet" href="{top}assets/style.css"><link rel="stylesheet" href="{top}assets/home.css"></head>
+<link rel="icon" href="{top}assets/icon.png"><link rel="stylesheet" href="{top}assets/style.css?{ver["style.css"]}"><link rel="stylesheet" href="{top}assets/home.css?{ver["home.css"]}"></head>
 <body><a class="skip" href="#main">{'Skip to content' if en else '本文へ'}</a>
 <header class="site"><div class="wrap"><a class="name" href="{href('index')}">{name}</a><nav aria-label="{'Site' if en else 'サイト内'}">{menu}</nav></div></header>
 <main id="main">{re.sub(r'{{([^{}]+)}}', lambda m: esc(href(m[1])), body)}</main>

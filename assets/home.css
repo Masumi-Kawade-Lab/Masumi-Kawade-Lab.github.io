@@ -1,4 +1,6 @@
 /* 研究紹介サイトだけの見た目。style.css は授業サイト（lecture-site）と同じものを使う */
+/* 本文は横幅いっぱいまで詰めて折り返す（文節での折り返しは行の右に空きができ、文中で改行したように見える） */
+p,li,dd{word-break:normal;text-wrap:wrap}
 .hero{display:grid;grid-template-columns:1fr auto;gap:16px 48px;align-items:center;margin:32px 0 8px}
 .hero h1{margin:0 0 4px}
 .hero .en{color:var(--sub);margin-bottom:16px}
@@ -15,7 +17,6 @@
 .career .y{order:-1;color:var(--sub);font-variant-numeric:tabular-nums}
 .long h2{font-size:1.3rem}
 .long p{line-height:1.9;margin-bottom:16px}
-.long li{max-width:43em}
 code{font-size:.88em;background:var(--soft);padding:2px 6px;overflow-wrap:anywhere}
 address{font-style:normal;margin-bottom:12px}
 .toc.list{position:static;border:0;margin:20px 0 0}
