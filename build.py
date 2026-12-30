@@ -26,7 +26,7 @@ def main():
             if k == 'lecture': return LECTURE
             if k.startswith(('assets/', 'files/')): return top + k
             return './' if k == 'index' else f'{k}.html'
-        name = 'Masumi Kawade' if en else '川出真清'
+        name = "Masumi Kawade's Website" if en else '川出真清 ホームページ'
         path = '' if key == 'index' else f'{key}.html'
         menu = ''.join(f'<a href="{href(k)}"{" aria-current=page" if k == key else ""}>{n[en]}</a>' for k, n in NAV.items())
         menu += f'<a href="../{path}" lang="ja" hreflang="ja">日本語</a>' if en else f'<a href="en/{path}" lang="en" hreflang="en">English</a>'
