@@ -6,7 +6,7 @@ ROOT = Path(__file__).parent
 OUT = ROOT / '_site'
 URL = 'https://masumi-kawade-lab.github.io/'
 LECTURE = 'https://masumi-kawade-lab.github.io/lecture-site/'   # 授業教材サイト
-NOINDEX = True   # 旧サイトからの切り替えまでは検索結果に出さない。切り替え時に False にする
+NOINDEX = False   # True にすると検索結果に出さない（2026-12-30 に本人の了承で検索に出す設定にした）
 # ページ名: (日本語のメニュー, 英語のメニュー)。日本語は pages/、英語は pages/en/ に同じ名前で置く
 NAV = {'index': ('ホーム', 'Home'), 'profile': ('経歴と研究', 'Career'), 'teaching': ('教育活動', 'Teaching'),
        'graduate': ('大学院指導', 'Graduate'), 'contact': ('連絡先', 'Contact')}
