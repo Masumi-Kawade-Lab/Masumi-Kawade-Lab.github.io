@@ -1,0 +1,32 @@
+/* 研究紹介サイトだけの見た目。style.css は授業サイト（lecture-site）と同じものを使う */
+.hero{display:grid;grid-template-columns:1fr auto;gap:16px 48px;align-items:center;margin:32px 0 8px}
+.hero h1{margin:0 0 4px}
+.hero .en{color:var(--sub);margin-bottom:16px}
+.hero img,.who img{display:block;height:auto;max-width:100%}
+.who{display:grid;grid-template-columns:1fr auto;gap:16px 40px;align-items:start}
+.who h1{margin-bottom:0}
+.who img{margin-top:32px;border-radius:4px}
+.menu{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.menu li{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+.menu a{font-weight:700;font-size:1.1rem}
+.menu span{display:block;color:var(--sub);font-size:.93rem}
+.career{list-style:none;padding:0;margin:0 0 16px;border-top:1px solid var(--line)}
+.career li{display:grid;grid-template-columns:11em 1fr;gap:4px 20px;margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
+.career .y{order:-1;color:var(--sub);font-variant-numeric:tabular-nums}
+.long h2{font-size:1.3rem}
+.long p{line-height:1.9;margin-bottom:16px}
+.long li{max-width:43em}
+code{font-size:.88em;background:var(--soft);padding:2px 6px;overflow-wrap:anywhere}
+address{font-style:normal;margin-bottom:12px}
+.toc.list{position:static;border:0;margin:20px 0 0}
+.toc.list ul{list-style:none;margin:0;padding:12px 20px;background:var(--soft)}
+.toc.list li{margin:0}
+.toc.list a{display:block;margin:0;padding:6px 0;white-space:normal;color:var(--link);text-decoration:underline}
+footer p{margin:0;max-width:none}
+@media(max-width:860px){
+ .hero,.who,.menu{grid-template-columns:1fr}
+ .hero{margin-top:20px}
+ .who img{margin-top:4px;width:120px}
+ .career li{grid-template-columns:1fr;gap:0}
+ .site nav{margin:0 -10px}
+}

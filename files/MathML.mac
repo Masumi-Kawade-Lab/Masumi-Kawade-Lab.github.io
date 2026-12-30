@@ -1,0 +1,22 @@
+disabledraw;
+$SearchBuffer = searchbuffer;
+$ReplaceBuffer = replacebuffer;
+#SearchOption = searchoption  & 0x10111101;
+$GrepfileBuff = grepfilebuffer;
+
+
+replaceallfast "<?xml version=\"1.0\" encoding=\"utf-8\"?>", "";
+replaceallfast "<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>No Title</title></head><body>", "";
+replaceallfast "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1 plus MathML 2.0//EN\" \"http://www.w3.org/Math/DTD/MathML2/xhtml-math11-f.dtd\" [					<!ENTITY mathml \"http://www.w3.org/1998/Math/MathML\">				]>", "";
+
+replaceallfast " xmlns=\"http://www.w3.org/1998/Math/MathML\"", "";
+replaceallfast "mstyle displaystyle=\"true\" mathvariant=\"normal\"", "mstyle fontsize=\"1.5em\"";
+replaceallfast " displaystyle=\"true\"", "";
+replaceallfast " mathvariant=\"italic\"", "";
+replaceallfast " mathvariant=\"normal\"", "";
+replaceallfast "<p>", "";
+replaceallfast "</p></body></html>", "";
+
+setsearch $SearchBuffer, #SearchOption;
+setreplace $ReplaceBuffer;
+setgrepfile $GrepfileBuff;
